@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momentum - Desarrolla Buenos Hábitos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6D28D9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Momentum">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <style>
+        :root {
+            /* Paleta de colores - Modo Claro */
+            --primary-500: #6D28D9;
+            --primary-100: #EDE9FE;
+            --primary-700: #5B21B6;
+            --neutral-0: #F8F9FA;
+            --neutral-100: #FFFFFF;
+            --neutral-500: #E5E7EB;
+            --neutral-700: #4B5563;
+            --neutral-900: #111827;
+            --success-500: #10B981;
+            --error-500: #EF4444;
+            --warning-500: #F59E0B;
+            
+            /* Paleta de colores - Modo Oscuro */
+            --dark-primary-500: #8B5CF6;
+            --dark-primary-100: #3730A3;
+            --dark-primary-700: #7C3AED;
+            --dark-neutral-0: #111827;
+            --dark-neutral-100: #1F2937;
+            --dark-neutral-500: #374151;
+            --dark-neutral-700: #9CA3AF;
+            --dark-neutral-900: #F9FAFB;
+            --dark-success-500: #10B981;
+            --dark-error-500: #EF4444;
+            --dark-warning-500: #F59E0B;
+            
+            /* Variables que cambian según el tema */
+            /* Variables dinámicas definidas arriba */
+            
+            /* Espaciado */
+            --space-xs: 8px;
+            --space-sm: 12px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-xxl: 48px;
+            
+            /* Otros */
+            --border-radius: 16px;
+            --button-height: 48px;
+        }
+
+        /* Aplicar modo oscuro */
+        [data-theme="dark"] {
+            --current-primary-500: var(--dark-primary-500);
+            --current-primary-100: var(--dark-primary-100);
+            --current-primary-700: var(--dark-primary-700);
+            --current-neutral-0: var(--dark-neutral-0);
+            --current-neutral-100: var(--dark-neutral-100);
+            --current-neutral-500: var(--dark-neutral-500);
+            --current-neutral-700: var(--dark-neutral-700);
+            --current-neutral-900: var(--dark-neutral-900);
+            --current-success-500: var(--dark-success-500);
+            --current-error-500: var(--dark-error-500);
+            --current-warning-500: var(--dark-warning-500);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--current-neutral-900);
+            background: var(--current-neutral-0);
+            overflow-x: hidden;
+        }
+        
+        /* Layout principal */
+        .app-container {
+            min-height: 100vh;
+            padding-bottom: 80px; /* Espacio para navegación */
+        }
+        
+        .main-content {
+            padding: var(--space-lg);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: var(--current-neutral-100);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--current-neutral-900);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .header p {
+            color: var(--current-neutral-700);
+            font-size: 16px;
+        }
+        
+        /* Tarjetas de hábitos */
+        .habits-section {
+            margin-bottom: var(--space-xl);
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: var(--space-lg);
+            color: var(--current-neutral-900);
+        }
+        
+        .habits-grid {
+            display: grid;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+        
+        .habit-card {
+            background: var(--current-neutral-100);
+            border-radius: var(--border-radius);
+            padding: var(--space-lg);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: all 250ms ease-out;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .habit-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        
+        .habit-card.completed {
+            background: linear-gradient(135deg, var(--neutral-100) 0%, var(--primary-100) 100%);
+        }
+        
+        .habit-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: var(--space-md);
+        }
+        
+        .habit-info {
+            flex: 1;
+        }
+        
+        .habit-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--current-neutral-900);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .habit-description {
+            color: var(--current-neutral-700);
+            font-size: 14px;
+            margin-bottom: var(--space-md);
+        }
+        
+        .habit-context {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+        
+        .context-tag {
+            background: var(--current-neutral-0);
+            color: var(--current-neutral-700);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .context-tag.morning { background: #FEF3C7; color: #92400E; }
+        .context-tag.transport { background: #DBEAFE; color: #1E40AF; }
+        .context-tag.evening { background: #E0E7FF; color: #3730A3; }
+        .context-tag.weekend { background: #F3E8FF; color: #6B21A8; }
+        
+        .habit-progress {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--neutral-500);
+        }
+        
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--current-neutral-500);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--current-primary-500);
+            border-radius: 4px;
+            transition: width 300ms ease-out;
+            width: 0;
+        }
+        
+        .progress-text {
+            font-size: 14px;
+            color: var(--current-neutral-700);
+            font-weight: 500;
+        }
+        
+        .complete-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--neutral-500);
+            background: var(--current-neutral-100);
+            color: var(--current-neutral-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 200ms ease-in-out;
+            font-size: 20px;
+        }
+        
+        .complete-btn:hover {
+            border-color: var(--current-primary-500);
+            color: var(--current-primary-500);
+        }
+        
+        .complete-btn.completed {
+            background: var(--current-primary-500);
+            border-color: var(--current-primary-500);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        /* Botones */
+        .btn {
+            height: var(--button-height);
+            padding: 0 var(--space-lg);
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 200ms ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+        
+        .btn-primary {
+            background: var(--current-primary-500);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-700);
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary {
+            background: var(--current-neutral-100);
+            color: var(--current-neutral-700);
+            border: 1px solid var(--neutral-500);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--current-neutral-0);
+        }
+        
+        /* Navegación */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--current-neutral-100);
+            border-top: 1px solid var(--neutral-500);
+            display: flex;
+            justify-content: space-around;
+            padding: var(--space-sm) 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+            z-index: 1000;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--space-sm);
+            text-decoration: none;
+            color: var(--current-neutral-700);
+            transition: all 200ms ease;
+            border-radius: 8px;
+            min-width: 60px;
+        }
+        
+        .nav-item.active {
+            color: var(--current-primary-500);
+        }
+        
+        .nav-item:hover {
+            color: var(--current-primary-500);
+            background: var(--current-primary-100);
+        }
+        
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 4px;
+        }
+        
+        .nav-label {
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        /* Modal para agregar hábitos */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-lg);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--current-neutral-100);
+            border-radius: var(--border-radius);
+            padding: var(--space-xl);
+            max-width: 400px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--current-neutral-900);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--current-neutral-700);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            height: var(--button-height);
+            padding: 0 var(--space-md);
+            border: 1px solid var(--neutral-500);
+            border-radius: 8px;
+            font-size: 16px;
+            background: var(--current-neutral-100);
+            color: var(--current-neutral-900);
+            transition: border-color 200ms ease;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--current-primary-500);
+        }
+        
+        .form-textarea {
+            height: 100px;
+            padding: var(--space-md);
+            resize: vertical;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+        
+        .modal-actions .btn {
+            flex: 1;
+        }
+        
+        /* Sugerencias de hábitos */
+        .suggestions-grid {
+            display: grid;
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+        
+        .suggestion-card {
+            background: var(--current-neutral-0);
+            border: 1px solid var(--neutral-500);
+            border-radius: 8px;
+            padding: var(--space-md);
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+        
+        .suggestion-card:hover {
+            background: var(--current-primary-100);
+            border-color: var(--current-primary-500);
+        }
+        
+        .suggestion-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--current-neutral-900);
+            margin-bottom: var(--space-xs);
+        }
+        
+        .suggestion-desc {
+            font-size: 14px;
+            color: var(--current-neutral-700);
+            margin-bottom: var(--space-sm);
+        }
+        
+        .suggestion-time {
+            font-size: 12px;
+            color: var(--current-primary-500);
+            font-weight: 500;
+        }
+        
+        /* Tracker semanal */
+        .weekly-tracker {
+            background: var(--current-neutral-100);
+            border-radius: var(--border-radius);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tracker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .tracker-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--current-neutral-900);
+        }
+        
+        .week-stats {
+            font-size: 14px;
+            color: var(--current-neutral-700);
+            font-weight: 500;
+        }
+        
+        .tracker-bars {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: end;
+            height: 120px;
+        }
+        
+        .tracker-bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        
+        .bar-container {
+            width: 100%;
+            height: 80px;
+            background: var(--current-neutral-500);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bar-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--current-primary-500);
+            border-radius: 8px;
+            height: 0;
+            transition: height 500ms ease-out;
+        }
+        
+        .bar-day {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--current-neutral-700);
+        }
+        
+        .bar-percentage {
+            font-size: 11px;
+            color: var(--current-neutral-700);
+            margin-top: var(--space-xs);
+        }
+        
+        /* Reflexión diaria */
+        .reflection-section {
+            background: var(--current-neutral-100);
+            border-radius: var(--border-radius);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .reflection-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--current-neutral-900);
+            margin-bottom: var(--space-md);
+        }
+        
+        /* Responsive design */
+        @media (min-width: 768px) {
+            .main-content {
+                padding: var(--space-xl);
+            }
+            
+            .habits-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+            
+            .bottom-nav {
+                display: none;
+            }
+            
+            .app-container {
+                padding-bottom: 0;
+            }
+            
+            .sidebar-nav {
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 240px;
+                background: var(--current-neutral-100);
+                border-right: 1px solid var(--neutral-500);
+                padding: var(--space-xl);
+                display: flex;
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+            
+            .main-content {
+                margin-left: 240px;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes slideInUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .habit-card {
+            animation: slideInUp 300ms ease-out;
+        }
+        
+        /* Estados de carga */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            color: var(--current-neutral-700);
+        }
+        
+        /* Utilidades */
+        .text-center { text-align: center; }
+        .mb-0 { margin-bottom: 0; }
+        .mt-lg { margin-top: var(--space-lg); }
+        .hidden { display: none; }
+
+        /* Botón de modo oscuro */
+        .theme-toggle {
+            position: absolute;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            background: var(--current-neutral-100);
+            border: 1px solid var(--current-neutral-500);
+            border-radius: 20px;
+            padding: var(--space-xs) var(--space-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: all 200ms ease;
+            font-size: 14px;
+            color: var(--current-neutral-700);
+        }
+
+        .theme-toggle:hover {
+            background: var(--current-primary-100);
+            color: var(--current-primary-500);
+        }
+
+        .theme-button {
+            background: none;
+            border: none;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: 8px;
+            color: var(--current-neutral-700);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .theme-button:hover {
+            background: rgba(109, 40, 217, 0.1);
+            color: var(--current-primary-500);
+        }
+
+        .theme-button:active {
+            transform: scale(0.95);
+        }
+
+        /* Ocultar botón de tema en sidebar cuando está visible el botón del bottom-nav */
+        .theme-toggle {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .theme-toggle {
+                display: flex;
+            }
+            .theme-button {
+                display: none;
+            }
+        }
+
+        .theme-icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Frases motivadoras */
+        .daily-quote {
+            background: linear-gradient(135deg, var(--current-primary-100) 0%, var(--current-primary-500) 100%);
+            border-radius: var(--border-radius);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            color: var(--current-neutral-100);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .daily-quote::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 80px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.1);
+            font-family: serif;
+        }
+
+        .quote-text {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+            font-style: italic;
+        }
+
+        .quote-author {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        /* Ilustraciones minimalistas */
+        .illustration {
+            width: 100%;
+            max-width: 200px;
+            height: 120px;
+            margin: var(--space-lg) auto;
+            display: block;
+        }
+
+        /* Notificaciones */
+        .notification-container {
+            position: fixed;
+            top: var(--space-lg);
+            right: var(--space-lg);
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .notification {
+            background: var(--current-neutral-100);
+            border: 1px solid var(--current-neutral-500);
+            border-radius: var(--border-radius);
+            padding: var(--space-md);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            animation: slideInRight 300ms ease-out;
+            max-width: 300px;
+        }
+
+        .notification-success {
+            border-left: 4px solid var(--current-success-500);
+        }
+
+        .notification-warning {
+            border-left: 4px solid var(--current-warning-500);
+        }
+
+        /* Modo enfoque */
+        .focus-mode {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--current-neutral-0);
+            z-index: 4000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-xl);
+        }
+
+        .focus-mode.active {
+            display: flex;
+        }
+
+        .focus-timer {
+            font-size: 60px;
+            font-weight: 700;
+            color: var(--current-primary-500);
+            margin-bottom: var(--space-xl);
+        }
+
+        .focus-controls {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        /* Logros */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .achievement-card {
+            background: var(--current-neutral-100);
+            border-radius: var(--border-radius);
+            padding: var(--space-lg);
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 200ms ease;
+        }
+
+        .achievement-card.unlocked {
+            border-color: var(--current-primary-500);
+            background: linear-gradient(135deg, var(--current-primary-100) 0%, var(--current-primary-500) 100%);
+            color: var(--current-neutral-100);
+        }
+
+        .achievement-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto var(--space-md);
+        }
+
+        .achievement-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .achievement-description {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navegación para desktop -->
+        <nav class="sidebar-nav hidden">
+            <div class="nav-item active" data-section="dashboard">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                </svg>
+                <span class="nav-label">Inicio</span>
+            </div>
+            <div class="nav-item" data-section="habits">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="nav-label">Hábitos</span>
+            </div>
+            <div class="nav-item" data-section="weekly">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="nav-label">Semana</span>
+            </div>
+            <div class="nav-item" data-section="profile">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="nav-label">Perfil</span>
+            </div>
+            
+            <button class="theme-toggle" onclick="toggleTheme()" style="margin-top: auto;">
+                <svg class="theme-icon" fill="currentColor" viewBox="0 0 20 20" id="theme-icon">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                </svg>
+                <span id="theme-text">Modo Oscuro</span>
+            </button>
+        </nav>
+
+        <!-- Contenido principal -->
+        <main class="main-content">
+            <!-- Dashboard -->
+            <section id="dashboard" class="section">
+                <div class="header">
+                    <h1>Momentum</h1>
+                    <p>Desarrolla buenos hábitos. Los malos se van solos.</p>
+                </div>
+
+                <!-- Frase motivadora del día -->
+                <div class="daily-quote" id="dailyQuote">
+                    <div class="quote-text" id="quoteText">Loading...</div>
+                    <div class="quote-author" id="quoteAuthor"></div>
+                </div>
+
+                <!-- Tracker semanal -->
+                <div class="weekly-tracker">
+                    <div class="tracker-header">
+                        <h3 class="tracker-title">Progreso de la Semana</h3>
+                        <div class="week-stats">
+                            <span id="weekly-completion">0% completado</span>
+                        </div>
+                    </div>
+                    <div class="tracker-bars" id="weekly-bars">
+                        <!-- Se genera dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Hábitos de hoy -->
+                <div class="habits-section">
+                    <h2 class="section-title">Hoy</h2>
+                    <div class="habits-grid" id="today-habits">
+                        <!-- Se carga dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Reflexión diaria -->
+                <div class="reflection-section">
+                    <h3 class="reflection-title">Reflexión del Día</h3>
+                    <textarea class="form-textarea" id="daily-reflection" placeholder="¿Cómo te sientes hoy? ¿Algo que quieras recordar?"></textarea>
+                    <div class="mt-lg">
+                        <button class="btn btn-primary" onclick="saveReflection()">Guardar Reflexión</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de hábitos -->
+            <section id="habits" class="section hidden">
+                <div class="header">
+                    <h1>Mis Hábitos</h1>
+                    <p>Gestiona y crea nuevos hábitos personalizados</p>
+                </div>
+
+                <div style="margin-bottom: var(--space-xl);">
+                    <button class="btn btn-primary" onclick="openAddHabitModal()">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"></path>
+                        </svg>
+                        Agregar Hábito
+                    </button>
+                </div>
+
+                <div class="habits-grid" id="all-habits">
+                    <!-- Se carga dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Vista semanal -->
+            <section id="weekly" class="section hidden">
+                <div class="header">
+                    <h1>Vista Semanal</h1>
+                    <p>Revisa tu progreso a lo largo de la semana</p>
+                </div>
+
+                <div class="weekly-tracker">
+                    <div class="tracker-header">
+                        <h3 class="tracker-title">Esta Semana</h3>
+                        <div class="week-stats">
+                            <span id="weekly-stats">0 hábitos completados</span>
+                        </div>
+                    </div>
+                    <div class="tracker-bars" id="weekly-detailed-bars">
+                        <!-- Se genera dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="habits-section">
+                    <h2 class="section-title">Resumen por Hábito</h2>
+                    <div class="habits-grid" id="habits-summary">
+                        <!-- Se carga dinámicamente -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Perfil -->
+            <section id="profile" class="section hidden">
+                <div class="header">
+                    <h1>Mi Perfil</h1>
+                    <p>Configuración y estadísticas personales</p>
+                </div>
+
+                <div class="habits-section">
+                    <h2 class="section-title">Estadísticas</h2>
+                    <div class="habits-grid">
+                        <div class="habit-card">
+                            <h3 class="habit-title">Racha Actual</h3>
+                            <p class="habit-description">Días consecutivos con al menos un hábito completado</p>
+                            <div class="habit-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text" id="current-streak">0 días</span>
+                            </div>
+                        </div>
+                        <div class="habit-card">
+                            <h3 class="habit-title">Hábitos Activos</h3>
+                            <p class="habit-description">Número de hábitos que estás desarrollando</p>
+                            <div class="habit-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text" id="active-habits">0 hábitos</span>
+                            </div>
+                        </div>
+                        <div class="habit-card">
+                            <h3 class="habit-title">Completados Hoy</h3>
+                            <p class="habit-description">Hábitos que completaste hoy</p>
+                            <div class="habit-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span class="progress-text" id="completed-today">0 de 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="habits-section">
+                    <h2 class="section-title">Configuración</h2>
+                    <div class="habits-grid">
+                        <div class="habit-card">
+                            <h3 class="habit-title">Horarios Personales</h3>
+                            <p class="habit-description">Personaliza los momentos del día para tus hábitos</p>
+                            <button class="btn btn-secondary mt-lg" onclick="editSchedule()">Editar Horarios</button>
+                        </div>
+                        <div class="habit-card">
+                            <h3 class="habit-title">Exportar Datos</h3>
+                            <p class="habit-description">Descarga tu información para respaldo</p>
+                            <button class="btn btn-secondary mt-lg" onclick="exportData()">Exportar</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Navegación móvil -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
+                </svg>
+                <span class="nav-label">Inicio</span>
+            </a>
+            <a href="#" class="nav-item" data-section="habits">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="nav-label">Hábitos</span>
+            </a>
+            <a href="#" class="nav-item" data-section="weekly">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="nav-label">Semana</span>
+            </a>
+            <a href="#" class="nav-item" data-section="profile">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="nav-label">Perfil</span>
+            </a>
+            <button class="nav-item theme-button" onclick="toggleTheme()" title="Cambiar tema">
+                <svg class="nav-icon" fill="currentColor" viewBox="0 0 20 20" id="theme-icon">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                </svg>
+                <span class="nav-label" id="theme-text">Tema</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modal para agregar hábito -->
+    <div class="modal" id="addHabitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Agregar Nuevo Hábito</h2>
+            </div>
+            
+            <form id="habitForm">
+                <div class="form-group">
+                    <label class="form-label" for="habitName">Nombre del Hábito</label>
+                    <input type="text" id="habitName" class="form-input" placeholder="Ej: Beber un vaso de agua" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="habitDescription">Descripción</label>
+                    <textarea id="habitDescription" class="form-textarea" placeholder="¿Por qué es importante este hábito?"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="habitContext">Momento del Día</label>
+                    <select id="habitContext" class="form-select" required>
+                        <option value="">Selecciona un momento</option>
+                        <option value="morning">Mañana (7:00-8:00)</option>
+                        <option value="transport">Transporte al colegio (18:30-19:00)</option>
+                        <option value="evening">Tarde/Noche (19:00-24:00)</option>
+                        <option value="weekend">Fines de Semana</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="habitDuration">Duración Estimada</label>
+                    <select id="habitDuration" class="form-select" required>
+                        <option value="">Selecciona duración</option>
+                        <option value="1">1 minuto</option>
+                        <option value="2">2 minutos</option>
+                        <option value="5">5 minutos</option>
+                        <option value="10">10 minutos</option>
+                        <option value="15">15 minutos</option>
+                    </select>
+                </div>
+            </form>
+            
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeAddHabitModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="saveHabit()">Guardar Hábito</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de sugerencias -->
+    <div class="modal" id="suggestionsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Sugerencias de Hábitos</h2>
+                <p style="color: var(--current-neutral-700); font-size: 14px;">Haz clic en cualquier sugerencia para agregarla</p>
+            </div>
+            
+            <div class="suggestions-grid" id="suggestionsGrid">
+                <!-- Se genera dinámicamente -->
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeSuggestionsModal()">Cerrar</button>
+                <button class="btn btn-primary" onclick="openAddHabitModal()">Crear Personalizado</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado global de la aplicación
+        let appState = {
+            habits: [],
+            completions: {},
+            reflections: {},
+            currentStreak: 0,
+            activeSection: 'dashboard'
+        };
+
+        // Datos iniciales - Hábitos sugeridos basados en los horarios del usuario
+        const suggestedHabits = [
+            {
+                name: "Beber un vaso de agua",
+                description: "Hidratarse al levantarse o llegar del colegio",
+                context: "morning",
+                duration: 1,
+                category: "salud"
+            },
+            {
+                name: "Respiración profunda (5 respiraciones)",
+                description: "Calmarse durante el transporte al colegio",
+                context: "transport", 
+                duration: 2,
+                category: "bienestar"
+            },
+            {
+                name: "Escribir 3 cosas por las que estás agradecido",
+                description: "Reflexión positiva al final del día",
+                context: "evening",
+                duration: 3,
+                category: "reflexion"
+            },
+            {
+                name: "Organizar tu mochila/estudios",
+                description: "Preparar el material para el día siguiente",
+                context: "evening",
+                duration: 5,
+                category: "organizacion"
+            },
+            {
+                name: "Leer 2 páginas de un libro",
+                description: "Desarrollo personal en tu tiempo libre",
+                context: "evening",
+                duration: 5,
+                category: "educacion"
+            },
+            {
+                name: "Hacer stretching suave (5 minutos)",
+                description: "Relajar el cuerpo después del colegio",
+                context: "evening",
+                duration: 5,
+                category: "salud"
+            },
+            {
+                name: "Planificar el día siguiente",
+                description: "Organizar horarios y prioridades",
+                context: "evening",
+                duration: 3,
+                category: "organizacion"
+            },
+            {
+                name: "Sonreír conscientemente 3 veces",
+                description: "Mejorar el estado de ánimo",
+                context: "transport",
+                duration: 1,
+                category: "bienestar"
+            },
+            {
+                name: "Escribir en un diario personal",
+                description: "Reflexionar sobre el día y emociones",
+                context: "evening",
+                duration: 10,
+                category: "reflexion"
+            },
+            {
+                name: "Hacer una llamada a un familiar",
+                description: "Mantener conexiones importantes",
+                context: "weekend",
+                duration: 5,
+                category: "relaciones"
+            }
+        ];
+
+        // Inicialización de la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAppData();
+            setupEventListeners();
+            renderCurrentSection();
+            showWelcomeMessage();
+        });
+
+        // Event listeners
+        function setupEventListeners() {
+            // Navegación
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.dataset.section;
+                    navigateToSection(section);
+                });
+            });
+
+            // Modal
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    closeAddHabitModal();
+                    closeSuggestionsModal();
+                }
+            });
+
+            // Tecla Escape para cerrar modales
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeAddHabitModal();
+                    closeSuggestionsModal();
+                }
+            });
+        }
+
+        // Navegación entre secciones
+        function navigateToSection(sectionName) {
+            // Actualizar estado
+            appState.activeSection = sectionName;
+            
+            // Actualizar navegación visual
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.section === sectionName) {
+                    item.classList.add('active');
+                }
+            });
+            
+            // Mostrar/ocultar secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Renderizar contenido específico
+            renderCurrentSection();
+        }
+
+        // Renderizar sección actual
+        function renderCurrentSection() {
+            switch(appState.activeSection) {
+                case 'dashboard':
+                    renderDashboard();
+                    break;
+                case 'habits':
+                    renderAllHabits();
+                    break;
+                case 'weekly':
+                    renderWeeklyView();
+                    break;
+                case 'profile':
+                    renderProfile();
+                    break;
+            }
+        }
+
+        // Renderizar dashboard
+        function renderDashboard() {
+            renderWeeklyTracker();
+            renderTodayHabits();
+            loadDailyReflection();
+        }
+
+        // Renderizar tracker semanal
+        function renderWeeklyTracker() {
+            const today = new Date();
+            const weekDays = [];
+            const completionRates = [];
+            
+            // Obtener últimos 7 días
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+                weekDays.push(date);
+                completionRates.push(calculateDayCompletion(dateStr));
+            }
+            
+            // Renderizar barras
+            const container = document.getElementById('weekly-bars');
+            container.innerHTML = '';
+            
+            const dayNames = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+            
+            weekDays.forEach((date, index) => {
+                const rate = completionRates[index];
+                const barDiv = document.createElement('div');
+                barDiv.className = 'tracker-bar';
+                barDiv.innerHTML = `
+                    <div class="bar-container">
+                        <div class="bar-progress" style="height: ${rate}%"></div>
+                    </div>
+                    <div class="bar-day">${dayNames[index]}</div>
+                    <div class="bar-percentage">${rate}%</div>
+                `;
+                container.appendChild(barDiv);
+            });
+            
+            // Estadísticas generales
+            const avgCompletion = Math.round(completionRates.reduce((a, b) => a + b, 0) / completionRates.length);
+            document.getElementById('weekly-completion').textContent = `${avgCompletion}% completado`;
+        }
+
+        // Renderizar hábitos de hoy
+        function renderTodayHabits() {
+            const container = document.getElementById('today-habits');
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Filtrar hábitos por momento del día
+            const currentHour = new Date().getHours();
+            let context = 'evening';
+            
+            if (currentHour >= 7 && currentHour < 8) {
+                context = 'morning';
+            } else if (currentHour >= 18 && currentHour < 19) {
+                context = 'transport';
+            } else if (currentHour >= 19) {
+                context = 'evening';
+            } else if (new Date().getDay() === 0 || new Date().getDay() === 6) {
+                context = 'weekend';
+            }
+            
+            const todayHabits = appState.habits.filter(habit => 
+                habit.context === context || context === 'weekend'
+            );
+            
+            if (todayHabits.length === 0) {
+                container.innerHTML = `
+                    <div class="habit-card text-center">
+                        <h3 class="habit-title mb-0">¡Perfect momento para agregar hábitos!</h3>
+                        <p class="habit-description">No tienes hábitos para este momento del día.</p>
+                        <button class="btn btn-primary mt-lg" onclick="openAddHabitModal()">
+                            Agregar Hábito
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            todayHabits.forEach((habit, index) => {
+                const isCompleted = appState.completions[today] && appState.completions[today][habit.id];
+                const completionRate = calculateHabitCompletion(habit.id);
+                
+                const habitCard = document.createElement('div');
+                habitCard.className = `habit-card ${isCompleted ? 'completed' : ''}`;
+                habitCard.style.animationDelay = `${index * 100}ms`;
+                habitCard.innerHTML = `
+                    <div class="habit-header">
+                        <div class="habit-info">
+                            <h3 class="habit-title">${habit.name}</h3>
+                            <p class="habit-description">${habit.description || 'Sin descripción'}</p>
+                            <div class="habit-context">
+                                <span class="context-tag ${habit.context}">${getContextLabel(habit.context)}</span>
+                                <span class="context-tag">${habit.duration} min</span>
+                            </div>
+                        </div>
+                        <button class="complete-btn ${isCompleted ? 'completed' : ''}" 
+                                onclick="toggleHabitCompletion('${habit.id}')">
+                            ${isCompleted ? '✓' : '○'}
+                        </button>
+                    </div>
+                    <div class="habit-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${completionRate}%"></div>
+                        </div>
+                        <span class="progress-text">${completionRate}%</span>
+                    </div>
+                `;
+                container.appendChild(habitCard);
+            });
+        }
+
+        // Renderizar todos los hábitos
+        function renderAllHabits() {
+            const container = document.getElementById('all-habits');
+            
+            if (appState.habits.length === 0) {
+                container.innerHTML = `
+                    <div class="habit-card text-center">
+                        <h3 class="habit-title mb-0">¡Comienza tu viaje de hábitos!</h3>
+                        <p class="habit-description">Agrega tu primer hábito o explora nuestras sugerencias.</p>
+                        <div style="margin-top: var(--space-lg);">
+                            <button class="btn btn-primary" onclick="openAddHabitModal()">
+                                Crear Hábito Personalizado
+                            </button>
+                            <button class="btn btn-secondary" onclick="openSuggestionsModal()" style="margin-left: var(--space-sm);">
+                                Ver Sugerencias
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            appState.habits.forEach((habit, index) => {
+                const isCompleted = appState.completions[new Date().toISOString().split('T')[0]] && 
+                                  appState.completions[new Date().toISOString().split('T')[0]][habit.id];
+                const completionRate = calculateHabitCompletion(habit.id);
+                
+                const habitCard = document.createElement('div');
+                habitCard.className = `habit-card ${isCompleted ? 'completed' : ''}`;
+                habitCard.innerHTML = `
+                    <div class="habit-header">
+                        <div class="habit-info">
+                            <h3 class="habit-title">${habit.name}</h3>
+                            <p class="habit-description">${habit.description || 'Sin descripción'}</p>
+                            <div class="habit-context">
+                                <span class="context-tag ${habit.context}">${getContextLabel(habit.context)}</span>
+                                <span class="context-tag">${habit.duration} min</span>
+                            </div>
+                        </div>
+                        <button class="complete-btn ${isCompleted ? 'completed' : ''}" 
+                                onclick="toggleHabitCompletion('${habit.id}')">
+                            ${isCompleted ? '✓' : '○'}
+                        </button>
+                    </div>
+                    <div class="habit-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${completionRate}%"></div>
+                        </div>
+                        <span class="progress-text">${completionRate}%</span>
+                    </div>
+                    <div style="margin-top: var(--space-md); display: flex; gap: var(--space-sm);">
+                        <button class="btn btn-secondary" style="flex: 1; font-size: 14px;" onclick="editHabit('${habit.id}')">
+                            Editar
+                        </button>
+                        <button class="btn" style="flex: 1; font-size: 14px; background: var(--error-500); color: white;" 
+                                onclick="deleteHabit('${habit.id}')">
+                            Eliminar
+                        </button>
+                    </div>
+                `;
+                container.appendChild(habitCard);
+            });
+        }
+
+        // Renderizar vista semanal
+        function renderWeeklyView() {
+            renderWeeklyTracker();
+            renderHabitsSummary();
+        }
+
+        // Renderizar resumen de hábitos
+        function renderHabitsSummary() {
+            const container = document.getElementById('habits-summary');
+            
+            if (appState.habits.length === 0) {
+                container.innerHTML = '<p class="text-center" style="color: var(--current-neutral-700);">No hay hábitos para mostrar</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            appState.habits.forEach(habit => {
+                const completionRate = calculateHabitCompletion(habit.id);
+                const totalDays = getTotalTrackingDays();
+                const completedDays = Math.round((completionRate / 100) * totalDays);
+                
+                const habitCard = document.createElement('div');
+                habitCard.className = 'habit-card';
+                habitCard.innerHTML = `
+                    <h3 class="habit-title">${habit.name}</h3>
+                    <p class="habit-description">${habit.description || 'Sin descripción'}</p>
+                    <div class="habit-context">
+                        <span class="context-tag ${habit.context}">${getContextLabel(habit.context)}</span>
+                        <span class="context-tag">${habit.duration} min</span>
+                    </div>
+                    <div class="habit-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${completionRate}%"></div>
+                        </div>
+                        <span class="progress-text">${completedDays}/${totalDays} días</span>
+                    </div>
+                `;
+                container.appendChild(habitCard);
+            });
+        }
+
+        // Renderizar perfil
+        function renderProfile() {
+            // Calcular estadísticas
+            const today = new Date().toISOString().split('T')[0];
+            const todayCompleted = appState.completions[today] ? 
+                Object.keys(appState.completions[today]).length : 0;
+            const totalHabits = appState.habits.length;
+            const streak = calculateCurrentStreak();
+            
+            // Actualizar elementos
+            document.getElementById('current-streak').textContent = `${streak} días`;
+            document.getElementById('active-habits').textContent = `${totalHabits} hábitos`;
+            document.getElementById('completed-today').textContent = `${todayCompleted} de ${totalHabits}`;
+            
+            // Actualizar barras de progreso
+            const streakRate = Math.min(streak * 10, 100);
+            const habitsRate = Math.min((totalHabits / 10) * 100, 100);
+            const todayRate = totalHabits > 0 ? (todayCompleted / totalHabits) * 100 : 0;
+            
+            document.querySelector('#profile .habit-card:nth-child(1) .progress-fill').style.width = `${streakRate}%`;
+            document.querySelector('#profile .habit-card:nth-child(2) .progress-fill').style.width = `${habitsRate}%`;
+            document.querySelector('#profile .habit-card:nth-child(3) .progress-fill').style.width = `${todayRate}%`;
+        }
+
+        // Funciones de gestión de hábitos
+        function toggleHabitCompletion(habitId) {
+            const today = new Date().toISOString().split('T')[0];
+            
+            if (!appState.completions[today]) {
+                appState.completions[today] = {};
+            }
+            
+            if (appState.completions[today][habitId]) {
+                delete appState.completions[today][habitId];
+            } else {
+                appState.completions[today][habitId] = true;
+                showCompletionMessage();
+            }
+            
+            saveAppData();
+            renderCurrentSection();
+        }
+
+        // Funciones de modal
+        function openAddHabitModal() {
+            document.getElementById('addHabitModal').classList.add('active');
+            document.getElementById('habitName').focus();
+        }
+
+        function closeAddHabitModal() {
+            document.getElementById('addHabitModal').classList.remove('active');
+            document.getElementById('habitForm').reset();
+        }
+
+        function openSuggestionsModal() {
+            const container = document.getElementById('suggestionsGrid');
+            container.innerHTML = '';
+            
+            suggestedHabits.forEach(suggestion => {
+                const suggestionCard = document.createElement('div');
+                suggestionCard.className = 'suggestion-card';
+                suggestionCard.onclick = () => addSuggestedHabit(suggestion);
+                suggestionCard.innerHTML = `
+                    <h4 class="suggestion-title">${suggestion.name}</h4>
+                    <p class="suggestion-desc">${suggestion.description}</p>
+                    <div class="suggestion-time">${getContextLabel(suggestion.context)} • ${suggestion.duration} min</div>
+                `;
+                container.appendChild(suggestionCard);
+            });
+            
+            document.getElementById('suggestionsModal').classList.add('active');
+        }
+
+        function closeSuggestionsModal() {
+            document.getElementById('suggestionsModal').classList.remove('active');
+        }
+
+        // Guardar hábito
+        function saveHabit() {
+            const name = document.getElementById('habitName').value.trim();
+            const description = document.getElementById('habitDescription').value.trim();
+            const context = document.getElementById('habitContext').value;
+            const duration = parseInt(document.getElementById('habitDuration').value);
+            
+            if (!name || !context || !duration) {
+                alert('Por favor completa todos los campos obligatorios');
+                return;
+            }
+            
+            const habit = {
+                id: Date.now().toString(),
+                name: name,
+                description: description,
+                context: context,
+                duration: duration,
+                created: new Date().toISOString()
+            };
+            
+            appState.habits.push(habit);
+            saveAppData();
+            closeAddHabitModal();
+            renderCurrentSection();
+            
+            // Mostrar mensaje de éxito
+            showSuccessMessage('¡Hábito agregado exitosamente!');
+        }
+
+        // Agregar hábito sugerido
+        function addSuggestedHabit(suggestion) {
+            const habit = {
+                id: Date.now().toString(),
+                name: suggestion.name,
+                description: suggestion.description,
+                context: suggestion.context,
+                duration: suggestion.duration,
+                created: new Date().toISOString(),
+                isSuggested: true
+            };
+            
+            appState.habits.push(habit);
+            saveAppData();
+            closeSuggestionsModal();
+            renderCurrentSection();
+            
+            showSuccessMessage('¡Hábito sugerido agregado!');
+        }
+
+        // Eliminar hábito
+        function deleteHabit(habitId) {
+            if (confirm('¿Estás seguro de que quieres eliminar este hábito?')) {
+                appState.habits = appState.habits.filter(h => h.id !== habitId);
+                
+                // Limpiar completions
+                Object.keys(appState.completions).forEach(date => {
+                    delete appState.completions[date][habitId];
+                });
+                
+                saveAppData();
+                renderCurrentSection();
+                showSuccessMessage('Hábito eliminado');
+            }
+        }
+
+        // Funciones de reflexión
+        function saveReflection() {
+            const reflection = document.getElementById('daily-reflection').value;
+            const today = new Date().toISOString().split('T')[0];
+            
+            appState.reflections[today] = reflection;
+            saveAppData();
+            showSuccessMessage('Reflexión guardada');
+        }
+
+        function loadDailyReflection() {
+            const today = new Date().toISOString().split('T')[0];
+            const reflection = appState.reflections[today] || '';
+            document.getElementById('daily-reflection').value = reflection;
+        }
+
+        // Funciones de cálculo
+        function calculateDayCompletion(dateStr) {
+            const totalHabits = appState.habits.length;
+            if (totalHabits === 0) return 0;
+            
+            const dayCompletions = appState.completions[dateStr] || {};
+            const completedCount = Object.keys(dayCompletions).length;
+            
+            return Math.round((completedCount / totalHabits) * 100);
+        }
+
+        function calculateHabitCompletion(habitId) {
+            let completedDays = 0;
+            const totalDays = getTotalTrackingDays();
+            
+            Object.keys(appState.completions).forEach(date => {
+                if (appState.completions[date][habitId]) {
+                    completedDays++;
+                }
+            });
+            
+            return totalDays > 0 ? Math.round((completedDays / totalDays) * 100) : 0;
+        }
+
+        function getTotalTrackingDays() {
+            // Últimos 30 días o desde que empezó a usar la app
+            const today = new Date();
+            const startDate = new Date();
+            startDate.setDate(today.getDate() - 30);
+            
+            let totalDays = 0;
+            const currentDate = new Date(startDate);
+            
+            while (currentDate <= today) {
+                totalDays++;
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            return totalDays;
+        }
+
+        function calculateCurrentStreak() {
+            const today = new Date();
+            let streak = 0;
+            
+            for (let i = 0; i < 30; i++) {
+                const checkDate = new Date(today);
+                checkDate.setDate(today.getDate() - i);
+                const dateStr = checkDate.toISOString().split('T')[0];
+                
+                const dayCompletion = calculateDayCompletion(dateStr);
+                if (dayCompletion > 0) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            
+            return streak;
+        }
+
+        // Utilidades
+        function getContextLabel(context) {
+            const labels = {
+                'morning': 'Mañana',
+                'transport': 'Transporte',
+                'evening': 'Tarde/Noche',
+                'weekend': 'Fin de Semana'
+            };
+            return labels[context] || context;
+        }
+
+        // Persistencia de datos
+        function saveAppData() {
+            localStorage.setItem('momentum_app_data', JSON.stringify(appState));
+        }
+
+        function loadAppData() {
+            const saved = localStorage.getItem('momentum_app_data');
+            if (saved) {
+                try {
+                    appState = { ...appState, ...JSON.parse(saved) };
+                } catch (e) {
+                    console.error('Error loading app data:', e);
+                }
+            }
+        }
+
+        // Mensajes de éxito
+        function showSuccessMessage(message) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--success-500);
+                color: white;
+                padding: 16px 24px;
+                border-radius: 8px;
+                font-weight: 500;
+                z-index: 3000;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+                animation: slideInRight 300ms ease-out;
+            `;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 300ms ease-in';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+
+        function showCompletionMessage() {
+            const messages = [
+                '¡Excelente! ¡Sigue así!',
+                '¡Muy bien! ¡Un hábito más completado!',
+                '¡Perfecto! ¡Vas por buen camino!',
+                '¡Genial! ¡Cada pequeño paso cuenta!'
+            ];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            showSuccessMessage(randomMessage);
+        }
+
+        function showWelcomeMessage() {
+            if (!localStorage.getItem('momentum_welcome_shown')) {
+                setTimeout(() => {
+                    showSuccessMessage('¡Bienvenido a Momentum! Comienza agregando tu primer hábito.');
+                    localStorage.setItem('momentum_welcome_shown', 'true');
+                }, 1000);
+            }
+        }
+
+        // Estilos para animaciones adicionales
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOutRight {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Funciones de configuración
+        function editSchedule() {
+            alert('Funcionalidad de edición de horarios en desarrollo. Por ahora, los horarios están optimizados para tu rutina actual.');
+        }
+
+        function exportData() {
+            const data = JSON.stringify(appState, null, 2);
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `momentum_data_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // =========================================
+        // NUEVAS FUNCIONALIDADES
+        // =========================================
+
+        // Frases motivadoras con Spider-Man
+        const motivationalQuotes = [
+            {
+                text: "Un gran poder conlleva una gran responsabilidad",
+                author: "Spider-Man, Amazing Fantasy #15 (1962)",
+                context: "responsabilidad"
+            },
+            {
+                text: "Con gran poder viene una gran necesidad de café",
+                author: "Web-Slinger moderno",
+                context: "humor"
+            },
+            {
+                text: "No se trata de si debes levantarte, sino de cuándo",
+                author: "Spider-Man, Amazing Spider-Man #252 (1984)",
+                context: "persistencia"
+            },
+            {
+                text: "Los hábitos son los pequeños nudges que te dan la gran diferencia",
+                author: "Desarrollo Personal Moderno",
+                context: "hábitos"
+            },
+            {
+                text: "El éxito es la suma de pequeños esfuerzos repetidos día tras día",
+                author: "Robert Collier",
+                context: "constancia"
+            },
+            {
+                text: "Con gran disciplina viene la libertad",
+                author: "Steve Pavlina",
+                context: "disciplina"
+            },
+            {
+                text: "No puedes cambiar el ayer, pero puedes controlar tu futuro",
+                author: "Spider-Man, Ultimate Spider-Man #160 (2011)",
+                context: "futuro"
+            },
+            {
+                text: "Cada día es una nueva oportunidad para ser mejor",
+                author: "Robin Sharma",
+                context: "crecimiento"
+            },
+            {
+                text: "Los pequeños hábitos hacen la gran diferencia",
+                author: "Charles Duhigg",
+                context: "hábitos"
+            },
+            {
+                text: "Con paciencia y dedicación, hasta la araña teje su telaraña",
+                author: "Sabiduría moderna",
+                context: "perseverancia"
+            },
+            {
+                text: "El primer paso hacia el éxito es creer en ti mismo",
+                author: "Budha",
+                context: "autoestima"
+            },
+            {
+                text: "No te compares con otros, compártate contigo mismo del ayer",
+                author: "Tom Hopkins",
+                context: "crecimiento"
+            },
+            {
+                text: "Cada experto fue una vez un principiante",
+                author: "Helen Hayes",
+                context: "aprendizaje"
+            },
+            {
+                text: "La disciplina es elegir entre lo que quieres ahora y lo que más quieres",
+                author: "Jim Rohn",
+                context: "disciplina"
+            },
+            {
+                text: "Tu mentalidad determina tu realidad",
+                author: "Henry Ford",
+                context: "mentalidad"
+            },
+            {
+                text: "La procrastinación es el ladrón del tiempo",
+                author: "Edward Young",
+                context: "productividad"
+            },
+            {
+                text: "Los hábitos no son lo que haces, sino lo que eres",
+                author: "Tony Robbins",
+                context: "identidad"
+            },
+            {
+                text: "El futuro pertenece a quienes se preparan hoy",
+                author: "Malcolm X",
+                context: "planificación"
+            },
+            {
+                text: "La motivación te pone en marcha, el hábito te mantiene en movimiento",
+                author: "Jim Rohn",
+                context: "consistencia"
+            },
+            {
+                text: "Eres lo que haces consistentemente",
+                author: "Tony Robbins",
+                context: "identidad"
+            },
+            {
+                text: "El cambio es difícil al principio, desordenado en el medio y hermoso al final",
+                author: "Robin Sharma",
+                context: "transformación"
+            },
+            {
+                text: "Tu vida cambia en el momento que cambias tu diálogo interno",
+                author: "Wayne Dyer",
+                context: "diálogo interno"
+            },
+            {
+                text: "No busques excusas, busca resultados",
+                author: "Les Brown",
+                context: "responsabilidad"
+            },
+            {
+                text: "La presión crea diamantes, la adversidad desarrolla el carácter",
+                author: "Bernard Baruch",
+                context: "resistencia"
+            },
+            {
+                text: "Eres capaz de más de lo que imaginas",
+                author: "Napoleón Hill",
+                context: "potencial"
+            },
+            {
+                text: "El tiempo que estás perdiendo hoy es el mañana que lamentarás mañana",
+                author: "Margaret Thatcher",
+                context: "tiempo"
+            },
+            {
+                text: "La paz comienza contigo mismo",
+                author: "Thich Nhat Hanh",
+                context: "mindfulness"
+            },
+            {
+                text: "No vivas en el pasado, aprende de él. No vivas en el futuro, prepárate para él",
+                author: "Albert Einstein",
+                context: "presente"
+            },
+            {
+                text: "Cada gran logro fue una vez considerado imposible",
+                author: "Mary Kay Ash",
+                context: "logros"
+            },
+            {
+                text: "La gratitud transforma lo que tienes en suficiente",
+                author: "Aesop",
+                context: "gratitud"
+            },
+            {
+                text: "El conocimiento sin acción es inútil, la acción sin conocimiento es peligrosa",
+                author: "Lao Tzu",
+                context: "conocimiento"
+            },
+            {
+                text: "Cuando dejas de luchar, la montaña se convierte en escombros",
+                author: "Victor Hugo",
+                context: "persistencia"
+            },
+            {
+                text: "Tu única competencia es contigo mismo",
+                author: "Marcus Aurelius",
+                context: "automejora"
+            },
+            {
+                text: "La forma es temporal, la clase es permanente",
+                author: "Babe Ruth",
+                context: "autodesarrollo"
+            },
+            {
+                text: "El éxito es no fracasar repetidas veces",
+                author: "Winston Churchill",
+                context: "persistencia"
+            },
+            {
+                text: "No limites tu crecimiento por expectativas externas",
+                author: "Brian Tracy",
+                context: "crecimiento"
+            },
+            {
+                text: "La confianza es construir ladrillo por ladrillo",
+                author: "Earl Nightingale",
+                context: "confianza"
+            },
+            {
+                text: "Tu actitud determina tu dirección",
+                author: "Zig Ziglar",
+                context: "actitud"
+            },
+            {
+                text: "Cada día es una nueva oportunidad para ser quien quieres ser",
+                author: "Wayne Dyer",
+                context: "renovación"
+            }
+        ];
+
+        // Función para mostrar frase del día
+        function loadDailyQuote() {
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+            const quoteIndex = dayOfYear % motivationalQuotes.length;
+            const quote = motivationalQuotes[quoteIndex];
+            
+            document.getElementById('quoteText').textContent = `"${quote.text}"`;
+            document.getElementById('quoteAuthor').textContent = `— ${quote.author}`;
+        }
+
+        // Modo oscuro
+        function toggleTheme() {
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.removeAttribute('data-theme');
+                themeIcon.innerHTML = `
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path>
+                `;
+                themeText.textContent = 'Modo Oscuro';
+                localStorage.setItem('momentum_theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.innerHTML = `
+                    <path fill-rule="evenodd" d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" clip-rule="evenodd"></path>
+                `;
+                themeText.textContent = 'Modo Claro';
+                localStorage.setItem('momentum_theme', 'dark');
+            }
+        }
+
+        // Cargar tema guardado
+        function loadSavedTheme() {
+            const savedTheme = localStorage.getItem('momentum_theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                const themeIcon = document.getElementById('theme-icon');
+                const themeText = document.getElementById('theme-text');
+                themeIcon.innerHTML = `
+                    <path fill-rule="evenodd" d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" clip-rule="evenodd"></path>
+                `;
+                themeText.textContent = 'Modo Claro';
+            }
+        }
+
+        // Sistema de notificaciones
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        console.log('Notificaciones activadas');
+                        scheduleReminders();
+                    }
+                });
+            }
+        }
+
+        function scheduleReminders() {
+            // Notificación para hábitos matutinos
+            setTimeout(() => {
+                if (Notification.permission === 'granted') {
+                    new Notification('¡Hora de tus hábitos matutinos!', {
+                        body: 'Es un buen momento para completar tus hábitos de la mañana.',
+                        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%236D28D9"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
+                    });
+                }
+            }, 8 * 60 * 60 * 1000); // 8:00 AM
+
+            // Notificación para hábitos nocturnos
+            setTimeout(() => {
+                if (Notification.permission === 'granted') {
+                    new Notification('¡Tiempo para hábitos nocturnos!', {
+                        body: 'Es hora de completar tus hábitos de la tarde/noche.',
+                        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%236D28D9"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
+                    });
+                }
+            }, 19 * 60 * 60 * 1000); // 7:00 PM
+        }
+
+        // Ilustraciones minimalistas (SVG)
+        function addIllustrations() {
+            // Solo agregar ilustraciones si no existen ya
+            if (document.querySelector('.habit-illustration')) return;
+
+            // Ilustración para hábitos completados
+            const completedIllustration = `
+                <svg class="illustration habit-illustration" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <path d="M70 60 L90 80 L130 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="60" cy="30" r="3" fill="currentColor" opacity="0.6"/>
+                    <circle cx="140" cy="30" r="3" fill="currentColor" opacity="0.6"/>
+                    <circle cx="60" cy="90" r="3" fill="currentColor" opacity="0.6"/>
+                    <circle cx="140" cy="90" r="3" fill="currentColor" opacity="0.6"/>
+                </svg>
+            `;
+
+            // Ilustración para nuevos hábitos
+            const newHabitIllustration = `
+                <svg class="illustration" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="40" y="30" width="120" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <path d="M85 60 L95 70 L115 50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+                    <circle cx="70" cy="45" r="4" fill="currentColor" opacity="0.3"/>
+                    <circle cx="130" cy="75" r="4" fill="currentColor" opacity="0.3"/>
+                    <path d="M70 90 L100 90 L130 90" stroke="currentColor" stroke-width="2" stroke-dasharray="5,5" opacity="0.5"/>
+                </svg>
+            `;
+
+            // Ilustración para estadísticas
+            const statsIllustration = `
+                <svg class="illustration" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="70" width="20" height="30" fill="currentColor" opacity="0.3"/>
+                    <rect x="60" y="50" width="20" height="50" fill="currentColor" opacity="0.6"/>
+                    <rect x="90" y="30" width="20" height="70" fill="currentColor" opacity="0.8"/>
+                    <rect x="120" y="40" width="20" height="60" fill="currentColor" opacity="0.9"/>
+                    <rect x="150" y="20" width="20" height="80" fill="currentColor"/>
+                    <path d="M20 100 L180 100" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+                </svg>
+            `;
+        }
+
+        // Sistema de logros
+        const achievements = [
+            {
+                id: 'first_habit',
+                title: 'Primer Paso',
+                description: 'Agregaste tu primer hábito',
+                icon: '🎯',
+                unlocked: false
+            },
+            {
+                id: 'week_streak',
+                title: 'Constancia Semanal',
+                description: '7 días consecutivos',
+                icon: '🔥',
+                unlocked: false
+            },
+            {
+                id: 'month_complete',
+                title: 'Mes Completo',
+                description: '30 días de seguimiento',
+                icon: '🏆',
+                unlocked: false
+            },
+            {
+                id: 'morning_person',
+                title: 'Madrugador',
+                description: 'Completaste 10 hábitos matutinos',
+                icon: '🌅',
+                unlocked: false
+            },
+            {
+                id: 'reflection_master',
+                title: 'Reflexivo',
+                description: 'Escribiste 15 reflexiones diarias',
+                icon: '💭',
+                unlocked: false
+            }
+        ];
+
+        function checkAchievements() {
+            const totalHabits = appState.habits.length;
+            const streak = calculateCurrentStreak();
+            const totalDays = getTotalTrackingDays();
+            const reflectionCount = Object.keys(appState.reflections).length;
+
+            // Verificar cada logro
+            achievements.forEach(achievement => {
+                if (achievement.unlocked) return;
+
+                let shouldUnlock = false;
+
+                switch(achievement.id) {
+                    case 'first_habit':
+                        shouldUnlock = totalHabits >= 1;
+                        break;
+                    case 'week_streak':
+                        shouldUnlock = streak >= 7;
+                        break;
+                    case 'month_complete':
+                        shouldUnlock = totalDays >= 30;
+                        break;
+                    case 'morning_person':
+                        const morningHabits = appState.habits.filter(h => h.context === 'morning').length;
+                        shouldUnlock = morningHabits >= 1;
+                        break;
+                    case 'reflection_master':
+                        shouldUnlock = reflectionCount >= 15;
+                        break;
+                }
+
+                if (shouldUnlock) {
+                    unlockAchievement(achievement);
+                }
+            });
+        }
+
+        function unlockAchievement(achievement) {
+            achievement.unlocked = true;
+            showAchievementNotification(achievement);
+            saveAppData();
+        }
+
+        function showAchievementNotification(achievement) {
+            const notification = document.createElement('div');
+            notification.className = 'notification notification-success';
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                    <span style="font-size: 24px;">${achievement.icon}</span>
+                    <div>
+                        <div style="font-weight: 600; margin-bottom: 4px;">¡Logro Desbloqueado!</div>
+                        <div style="font-size: 14px; opacity: 0.8;">${achievement.title}</div>
+                    </div>
+                </div>
+            `;
+            
+            // Agregar al container de notificaciones
+            let container = document.querySelector('.notification-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.className = 'notification-container';
+                document.body.appendChild(container);
+            }
+            container.appendChild(notification);
+
+            // Remover después de 5 segundos
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Modo enfoque
+        function startFocusMode() {
+            const focusMode = document.createElement('div');
+            focusMode.className = 'focus-mode';
+            focusMode.innerHTML = `
+                <div class="focus-timer" id="focusTimer">25:00</div>
+                <div style="text-align: center; color: var(--current-neutral-700); margin-bottom: var(--space-xl);">
+                    <p>Modo Enfoque - Solo hábitos por completar</p>
+                    <p style="font-size: 14px; margin-top: var(--space-sm); opacity: 0.7;">Presiona ESC para salir</p>
+                </div>
+                <div class="focus-controls">
+                    <button class="btn btn-primary" onclick="startPomodoro()">Iniciar Pomodoro</button>
+                    <button class="btn btn-secondary" onclick="exitFocusMode()">Salir</button>
+                </div>
+            `;
+            document.body.appendChild(focusMode);
+            focusMode.classList.add('active');
+        }
+
+        function exitFocusMode() {
+            const focusMode = document.querySelector('.focus-mode');
+            if (focusMode) {
+                focusMode.remove();
+            }
+        }
+
+        function startPomodoro() {
+            let timeLeft = 25 * 60; // 25 minutos en segundos
+            const timer = document.getElementById('focusTimer');
+            
+            const interval = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    timer.textContent = '¡Tiempo!';
+                    if (Notification.permission === 'granted') {
+                        new Notification('¡Tiempo de Pomodoro!', {
+                            body: '¡25 minutos han pasado!',
+                            icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%236D28D9"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
+                        });
+                    }
+                } else {
+                    timeLeft--;
+                }
+            }, 1000);
+        }
+
+        // Actualizar inicialización para incluir nuevas funcionalidades
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAppData();
+            loadSavedTheme();
+            setupEventListeners();
+            loadDailyQuote();
+            requestNotificationPermission();
+            renderCurrentSection();
+            checkAchievements();
+            showWelcomeMessage();
+            
+            // Agregar keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && document.querySelector('.focus-mode')) {
+                    exitFocusMode();
+                }
+                if (e.key === 't' && e.ctrlKey) {
+                    e.preventDefault();
+                    toggleTheme();
+                }
+            });
+        });
+
+        // Función para agregar ilustración a una tarjeta
+        function addHabitIllustration() {
+            addIllustrations();
+            // Solo agregar a tarjetas vacías o de nuevo hábito
+            const habitCards = document.querySelectorAll('.habit-card');
+            habitCards.forEach((card, index) => {
+                if (index === 0 && !card.querySelector('.illustration')) {
+                    // Agregar ilustración al primer hábito
+                    const illustration = document.querySelector('.habit-illustration').cloneNode(true);
+                    illustration.style.marginTop = 'var(--space-md)';
+                    card.appendChild(illustration);
+                }
+            });
+        }
+
+        // Llamar después de renderizar
+        const originalRenderDashboard = renderDashboard;
+        renderDashboard = function() {
+            originalRenderDashboard();
+            addHabitIllustration();
+        };
+    </script>
+</body>
+</html>
